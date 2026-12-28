@@ -1,0 +1,734 @@
+/* =========================================
+   GLOBAL DARK MODE
+========================================= */
+
+body.dark-mode {
+  background: #121212;
+  color: #f5f5f5;
+}
+
+/* General sections */
+
+body.dark-mode main {
+  background: #121212;
+}
+
+/* White backgrounds */
+
+body.dark-mode .hero,
+body.dark-mode .menu,
+body.dark-mode .checkout,
+body.dark-mode .cart,
+body.dark-mode .food-card,
+body.dark-mode .location-card,
+body.dark-mode .card,
+body.dark-mode .dish-card,
+body.dark-mode .checkout-card {
+  background: #242424;
+  color: #f5f5f5;
+}
+
+/* Text */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode p {
+  color: #f5f5f5;
+}
+
+/* Secondary text */
+
+body.dark-mode .hero p,
+body.dark-mode .description,
+body.dark-mode .location-card p {
+  color: #cccccc;
+}
+
+/* Inputs */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #242424;
+  color: white;
+
+  border-color: #555;
+}
+
+/* Links */
+
+body.dark-mode a {
+  color: #e0b13b;
+}
+
+/* Buttons */
+
+body.dark-mode button {
+  color: white;
+}
+
+/* Cards / containers */
+
+body.dark-mode .dish,
+body.dark-mode .dish-card,
+body.dark-mode .cart-item,
+body.dark-mode .checkout-section {
+  background: #242424;
+  color: white;
+}
+
+/* Tables */
+
+body.dark-mode table {
+  background: #242424;
+  color: white;
+}
+
+/* Header */
+
+body.dark-mode .header {
+  background: #111111;
+}
+
+/* Footer */
+
+body.dark-mode footer {
+  background: #111111;
+  color: white;
+}
+
+/* =========================================================
+   GLOBAL DARK MODE
+   ========================================================= */
+
+body {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Main page background */
+body.dark-mode {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+/* Main containers */
+body.dark-mode .home,
+body.dark-mode .menu,
+body.dark-mode .checkout,
+body.dark-mode .cart,
+body.dark-mode .dishes,
+body.dark-mode .dish-page,
+body.dark-mode .order-form,
+body.dark-mode .receipt,
+body.dark-mode .signin,
+body.dark-mode .create-account {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+/* White cards */
+body.dark-mode .hero,
+body.dark-mode .dish-card,
+body.dark-mode .food-card,
+body.dark-mode .menu-card,
+body.dark-mode .cart-item,
+body.dark-mode .checkout-card,
+body.dark-mode .order-card,
+body.dark-mode .receipt-card,
+body.dark-mode .form-card,
+body.dark-mode .location-card {
+  background-color: #242424;
+  color: #f5f5f5;
+  border-color: #3a3a3a;
+}
+
+/* Headings */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4 {
+  color: #ffffff;
+}
+
+/* Paragraphs */
+body.dark-mode p {
+  color: #cccccc;
+}
+
+/* Links */
+body.dark-mode a {
+  color: #e0b84c;
+}
+
+/* Inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border: 1px solid #555;
+}
+
+/* Placeholder text */
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #999;
+}
+
+/* Labels */
+body.dark-mode label {
+  color: #dddddd;
+}
+
+/* Tables */
+body.dark-mode table {
+  background-color: #242424;
+  color: #ffffff;
+}
+
+body.dark-mode th {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+body.dark-mode td {
+  border-color: #444444;
+  color: #dddddd;
+}
+
+/* Borders */
+body.dark-mode hr {
+  border-color: #444444;
+}
+
+/* Buttons */
+body.dark-mode button {
+  color: #ffffff;
+}
+
+/* Secondary buttons */
+body.dark-mode .secondary-button,
+body.dark-mode .cancel-button {
+  background-color: #333333;
+  color: #ffffff;
+  border-color: #555555;
+}
+
+/* Error messages */
+body.dark-mode .error,
+body.dark-mode .error-message {
+  background-color: #3a1f1f;
+  color: #ffb3b3;
+}
+
+/* Success messages */
+body.dark-mode .success,
+body.dark-mode .success-message {
+  background-color: #193323;
+  color: #a8e6b8;
+}
+
+body.dark-mode .menu .dish-card,
+body.dark-mode .menu .food-card {
+  background-color: #242424;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .menu .dish-card h3,
+body.dark-mode .menu .food-card h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .menu .dish-card p,
+body.dark-mode .menu .food-card p {
+  color: #cccccc;
+}
+
+body.dark-mode .menu .price {
+  color: #e0b84c;
+}
+
+body.dark-mode .checkout {
+  background-color: #121212;
+}
+
+body.dark-mode .checkout form {
+  background-color: #242424;
+  color: #ffffff;
+}
+
+body.dark-mode .checkout input,
+body.dark-mode .checkout textarea,
+body.dark-mode .checkout select {
+  background-color: #1b1b1b;
+  color: #ffffff;
+  border-color: #555555;
+}
+
+body.dark-mode .checkout label {
+  color: #dddddd;
+}
+
+body.dark-mode .checkout h1,
+body.dark-mode .checkout h2,
+body.dark-mode .checkout h3 {
+  color: #ffffff;
+}
+body.dark-mode .signin,
+body.dark-mode .create-account {
+  background-color: #121212;
+}
+
+body.dark-mode .signin form,
+body.dark-mode .create-account form {
+  background-color: #242424;
+  color: #ffffff;
+}
+
+body.dark-mode .signin input,
+body.dark-mode .create-account input {
+  background-color: #1b1b1b;
+  color: #ffffff;
+  border-color: #555555;
+}
+
+body.dark-mode .signin label,
+body.dark-mode .create-account label {
+  color: #dddddd;
+}
+body.dark-mode .dish-page {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+body.dark-mode .dish-page .dish-card {
+  background-color: #242424;
+  color: #ffffff;
+}
+
+body.dark-mode .dish-page h1,
+body.dark-mode .dish-page h2,
+body.dark-mode .dish-page h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .dish-page p {
+  color: #cccccc;
+}
+/* =========================================================
+   ADDIS EATS - COMPLETE DARK MODE
+   ========================================================= */
+
+/* ---------- PAGE BACKGROUND ---------- */
+
+body.dark-mode {
+  background: #121212;
+  color: #f5f5f5;
+}
+
+/* ---------- HEADER ---------- */
+
+body.dark-mode .header {
+  background: #0d0d0d;
+  color: #ffffff;
+}
+
+body.dark-mode .header a {
+  color: #ffffff;
+}
+
+body.dark-mode .header a:hover {
+  color: #e0b84c;
+}
+
+/* =========================================================
+   MENU PAGE
+   ========================================================= */
+
+body.dark-mode .menu {
+  background: #121212;
+  color: #ffffff;
+}
+
+/* Category buttons */
+
+body.dark-mode .category-bar .chip {
+  background: #242424;
+  color: #e0b84c;
+  border-color: #e0b84c;
+}
+
+body.dark-mode .category-bar .chip.active {
+  background: #e0b84c;
+  color: #121212;
+}
+
+/* Dish grid */
+
+body.dark-mode .dishes {
+  background: transparent;
+}
+
+/* Individual food cards */
+
+body.dark-mode .dish {
+  background: #242424;
+  color: #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .dish h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .dish p {
+  color: #e0b84c;
+}
+
+/* =========================================================
+   DISH DETAILS PAGE
+   ========================================================= */
+
+body.dark-mode .dish-page {
+  background: #121212;
+  color: #ffffff;
+}
+
+body.dark-mode .dish-page h1,
+body.dark-mode .dish-page h2,
+body.dark-mode .dish-page h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .dish-page p {
+  color: #cccccc;
+}
+
+body.dark-mode .dish-page .dish {
+  background: #242424;
+  color: #ffffff;
+}
+
+/* =========================================================
+   CART
+   ========================================================= */
+
+body.dark-mode .cart {
+  background: #242424;
+  color: #ffffff;
+}
+
+body.dark-mode .cart-item {
+  border-color: #444444;
+  color: #ffffff;
+}
+
+body.dark-mode .cart-item h3,
+body.dark-mode .cart-item p {
+  color: #ffffff;
+}
+
+/* =========================================================
+   CHECKOUT PAGE
+   ========================================================= */
+
+body.dark-mode .checkout-page {
+  background: #121212;
+  color: #ffffff;
+}
+
+/* Heading */
+
+body.dark-mode .checkout-heading span {
+  color: #e0b84c;
+}
+
+body.dark-mode .checkout-heading h1 {
+  color: #ffffff;
+}
+
+body.dark-mode .checkout-heading p {
+  color: #bbbbbb;
+}
+
+/* Main checkout cards */
+
+body.dark-mode .checkout-cart-card,
+body.dark-mode .checkout-form-card {
+  background: #242424;
+  color: #ffffff;
+  border-color: #3a3a3a;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Section headers */
+
+body.dark-mode .section-header {
+  border-color: #444444;
+}
+
+body.dark-mode .section-header h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .section-header p {
+  color: #aaaaaa;
+}
+
+/* Cart items */
+
+body.dark-mode .checkout-cart-item {
+  border-color: #444444;
+}
+
+body.dark-mode .checkout-item-info h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .checkout-item-info > p {
+  color: #aaaaaa;
+}
+
+body.dark-mode .checkout-cart-item > strong {
+  color: #e0b84c;
+}
+
+/* Quantity controls */
+
+body.dark-mode .quantity-controls {
+  border-color: #555555;
+}
+
+body.dark-mode .quantity-controls button {
+  background: #333333;
+  color: #e0b84c;
+}
+
+body.dark-mode .quantity-controls button:hover {
+  background: #444444;
+}
+
+body.dark-mode .quantity-controls span {
+  background: #242424;
+  color: #ffffff;
+}
+
+/* Remove button */
+
+body.dark-mode .remove-item-button {
+  color: #ff8a8a;
+}
+
+/* Total */
+
+body.dark-mode .checkout-total {
+  border-color: #444444;
+}
+
+body.dark-mode .checkout-total span {
+  color: #cccccc;
+}
+
+body.dark-mode .checkout-total strong {
+  color: #e0b84c;
+}
+
+/* ---------- CHECKOUT FORM ---------- */
+
+body.dark-mode .checkout-form-card label {
+  color: #ffffff;
+}
+
+body.dark-mode .checkout-form-card label span {
+  color: #999999;
+}
+
+body.dark-mode .checkout-form-card input,
+body.dark-mode .checkout-form-card select,
+body.dark-mode .checkout-form-card textarea {
+  background: #181818;
+  color: #ffffff;
+  border-color: #555555;
+}
+
+body.dark-mode .checkout-form-card input::placeholder,
+body.dark-mode .checkout-form-card textarea::placeholder {
+  color: #888888;
+}
+
+body.dark-mode .checkout-form-card input:focus,
+body.dark-mode .checkout-form-card select:focus,
+body.dark-mode .checkout-form-card textarea:focus {
+  border-color: #e0b84c;
+  box-shadow: 0 0 0 3px rgba(224, 184, 76, 0.15);
+}
+
+/* Checkout button stays maroon */
+
+body.dark-mode .checkout-button {
+  background: #7b1e1e;
+  color: #ffffff;
+}
+
+/* =========================================================
+   EMPTY CART
+   ========================================================= */
+
+body.dark-mode .empty-cart h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .empty-cart p {
+  color: #aaaaaa;
+}
+
+/* =========================================================
+   SIGN IN / CREATE ACCOUNT
+   ========================================================= */
+
+body.dark-mode .auth-page {
+  background: #121212;
+}
+
+body.dark-mode .auth-card {
+  background: #242424;
+  color: #ffffff;
+  border-color: #3a3a3a;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .auth-card h1 {
+  color: #ffffff;
+}
+
+body.dark-mode .auth-subtitle {
+  color: #bbbbbb;
+}
+
+body.dark-mode .auth-form label {
+  color: #ffffff;
+}
+
+body.dark-mode .auth-form input {
+  background: #181818;
+  color: #ffffff;
+  border-color: #555555;
+}
+
+body.dark-mode .auth-form input::placeholder {
+  color: #888888;
+}
+
+body.dark-mode .auth-divider {
+  color: #999999;
+}
+
+body.dark-mode .auth-divider::before,
+body.dark-mode .auth-divider::after {
+  background: #444444;
+}
+
+body.dark-mode .create-account-button {
+  color: #e0b84c;
+  border-color: #e0b84c;
+}
+
+body.dark-mode .create-account-button:hover {
+  background: #e0b84c;
+  color: #121212;
+}
+
+body.dark-mode .back-menu {
+  color: #bbbbbb;
+}
+
+/* =========================================================
+   RECEIPT PAGE
+   ========================================================= */
+
+body.dark-mode .receipt-page {
+  background: #121212;
+}
+
+body.dark-mode .receipt-card {
+  background: #242424;
+  color: #ffffff;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .receipt-card h1 {
+  color: #ffffff;
+}
+
+body.dark-mode .receipt-card p {
+  color: #bbbbbb;
+}
+
+/* =========================================================
+   ERROR PAGE
+   ========================================================= */
+
+body.dark-mode .error-boundary {
+  background: #242424;
+  color: #ffffff;
+}
+
+body.dark-mode .error-boundary h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .error-boundary p {
+  color: #bbbbbb;
+}
+
+/* =========================================================
+   LOADING SCREEN
+   ========================================================= */
+
+body.dark-mode .page-skeleton {
+  color: #ffffff;
+}
+
+body.dark-mode .skeleton-box,
+body.dark-mode .skeleton-line {
+  background: #333333;
+}
+
+body.dark-mode .page-skeleton p {
+  color: #aaaaaa;
+}
+
+/* =========================================================
+   DISH MODAL
+   ========================================================= */
+
+body.dark-mode .dish-modal {
+  background: #242424;
+  color: #ffffff;
+}
+
+body.dark-mode .dish-modal-content h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .dish-modal-content p {
+  color: #bbbbbb;
+}
+
+body.dark-mode .dish-modal-price {
+  color: #e0b84c;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+body.dark-mode footer {
+  background: #0d0d0d;
+  color: #ffffff;
+}

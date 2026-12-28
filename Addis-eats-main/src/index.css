@@ -1,0 +1,1494 @@
+/* =========================================================
+   ADDIS EATS - GLOBAL CSS
+   Light + Dark Mode
+   ========================================================= */
+
+/* =========================
+   THEME VARIABLES
+   ========================= */
+
+:root {
+  --bg: #f8f3e8;
+  --surface: #ffffff;
+  --surface-soft: #fffaf2;
+
+  --text: #2d241f;
+  --text-soft: #6b625b;
+
+  --primary: #7b1e1e;
+  --primary-dark: #5d1515;
+
+  --gold: #c99a3d;
+  --gold-light: #e6c46a;
+
+  --border: #e2d7c8;
+
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  --input-bg: #ffffff;
+
+  --header-bg: #7b1e1e;
+  --header-text: #ffffff;
+}
+
+/* =========================
+   DARK MODE VARIABLES
+   ========================= */
+
+body.dark-mode {
+  --bg: #101010;
+  --surface: #1c1c1c;
+  --surface-soft: #242424;
+
+  --text: #f5f5f5;
+  --text-soft: #bdbdbd;
+
+  --primary: #a83232;
+  --primary-dark: #8e2424;
+
+  --gold: #d8ad4d;
+  --gold-light: #f0cf75;
+
+  --border: #3a3a3a;
+
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+
+  --input-bg: #242424;
+
+  --header-bg: #171717;
+  --header-text: #ffffff;
+}
+
+/* =========================
+   RESET
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+
+  background: var(--bg);
+  color: var(--text);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================
+   GLOBAL TRANSITIONS
+   ========================= */
+
+body,
+header,
+main,
+section,
+article,
+div,
+form,
+input,
+textarea,
+select,
+button,
+.card,
+.dish,
+.food-card,
+.auth-card,
+.checkout-cart-card,
+.checkout-form-card,
+.receipt-card,
+.dish-modal {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+  width: 100%;
+  background: var(--header-bg);
+  color: var(--header-text);
+
+  padding: 16px 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header a {
+  color: #ffffff;
+}
+
+.header h1,
+.header h2,
+.header p {
+  margin: 0;
+}
+
+/* Header navigation */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav a {
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--gold-light);
+}
+
+/* Dark mode button */
+
+.theme-toggle {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+
+  font-size: 22px;
+
+  padding: 8px 10px;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================
+   MAIN PAGE CONTAINERS
+   ========================================================= */
+
+.home,
+.menu,
+.checkout,
+.dish-page,
+.signin,
+.not-found {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+
+  color: var(--text);
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+
+.home {
+  background: var(--bg);
+}
+
+/* Generic home sections */
+
+.home section {
+  color: var(--text);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+  min-height: 500px;
+
+  border-radius: 20px;
+
+  padding: 60px 40px;
+
+  display: flex;
+  align-items: center;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+}
+
+body.dark-mode .hero {
+  background: var(--surface-soft);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button,
+.btn,
+.primary-button {
+  border: none;
+  border-radius: 8px;
+
+  padding: 11px 18px;
+
+  font-weight: 600;
+
+  background: var(--primary);
+  color: #ffffff;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover,
+.btn:hover,
+.primary-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* Gold button */
+
+.gold-button {
+  background: var(--gold);
+  color: #20170f;
+}
+
+.gold-button:hover {
+  background: var(--gold-light);
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+.menu {
+  background: var(--bg);
+}
+
+.menu h1,
+.menu h2,
+.menu h3 {
+  color: var(--text);
+}
+
+.menu-category {
+  margin-bottom: 30px;
+}
+
+.menu-category h2 {
+  margin-bottom: 15px;
+}
+
+/* Category chips */
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+
+  background: var(--surface);
+  color: var(--text);
+
+  padding: 8px 14px;
+
+  border-radius: 20px;
+
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* =========================================================
+   DISH GRID
+   ========================================================= */
+
+.dishes {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 20px;
+
+  background: transparent;
+}
+
+/* Dish card */
+
+.dish,
+.dish-card,
+.food-card {
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+  padding: 18px;
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+}
+
+.dish:hover,
+.dish-card:hover,
+.food-card:hover {
+  transform: translateY(-3px);
+}
+
+.dish h2,
+.dish h3,
+.dish-card h2,
+.dish-card h3,
+.food-card h2,
+.food-card h3 {
+  color: var(--text);
+}
+
+.dish p,
+.dish-card p,
+.food-card p {
+  color: var(--text-soft);
+}
+
+/* Images */
+
+.dish img,
+.dish-card img,
+.food-card img {
+  width: 100%;
+  display: block;
+
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* =========================================================
+   CART
+   ========================================================= */
+
+.cart,
+.checkout-summary {
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+  padding: 25px;
+
+  box-shadow: var(--shadow);
+}
+
+.cart h1,
+.cart h2,
+.cart h3 {
+  color: var(--text);
+}
+
+.cart p {
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   CHECKOUT PAGE
+   ========================================================= */
+
+.checkout-page {
+  min-height: 100vh;
+
+  background: var(--bg);
+  color: var(--text);
+
+  padding: 40px 20px;
+}
+
+.checkout-page h1,
+.checkout-page h2,
+.checkout-page h3 {
+  color: var(--text);
+}
+
+/* Checkout cards */
+
+.checkout-cart-card,
+.checkout-form-card {
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+  padding: 25px;
+
+  box-shadow: var(--shadow);
+}
+
+/* =========================================================
+   CHECKOUT ITEMS
+   ========================================================= */
+
+.checkout-cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.checkout-cart-item:last-child {
+  border-bottom: none;
+}
+
+.checkout-item-info {
+  color: var(--text);
+}
+
+.checkout-item-info h3,
+.checkout-item-info p {
+  margin: 5px 0;
+}
+
+.checkout-item-info p {
+  color: var(--text-soft);
+}
+
+/* Quantity controls */
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-controls button {
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+.checkout-form,
+.checkout-form-card form,
+.auth-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.form-field label,
+.checkout-form-card label,
+.auth-form label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Inputs */
+
+input,
+select,
+textarea {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  border-radius: 8px;
+
+  border: 1px solid var(--border);
+
+  background: var(--input-bg);
+  color: var(--text);
+
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-soft);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+
+  box-shadow: 0 0 0 2px rgba(201, 154, 61, 0.15);
+}
+
+/* =========================================================
+   AUTH PAGES
+   ========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+
+  padding: 50px 20px;
+
+  background: var(--bg);
+  color: var(--text);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 16px;
+
+  padding: 35px;
+
+  box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+  color: var(--text);
+  margin-top: 0;
+}
+
+.auth-card p {
+  color: var(--text-soft);
+}
+
+.auth-form input {
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.auth-form button {
+  width: 100%;
+}
+
+/* =========================================================
+   SIGN IN
+   ========================================================= */
+
+.signin {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =========================================================
+   DISH PAGE
+   ========================================================= */
+
+.dish-page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.dish-page h1,
+.dish-page h2,
+.dish-page h3 {
+  color: var(--text);
+}
+
+.dish-page p {
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   DISH MODAL
+   ========================================================= */
+
+.dish-modal {
+  background: rgba(0, 0, 0, 0.65);
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+.dish-modal-content {
+  width: 100%;
+  max-width: 600px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 16px;
+
+  padding: 30px;
+
+  box-shadow: var(--shadow);
+}
+
+.dish-modal-content h2,
+.dish-modal-content h3 {
+  color: var(--text);
+}
+
+.dish-modal-content p {
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   RECEIPT
+   ========================================================= */
+
+.receipt-page {
+  min-height: 100vh;
+
+  padding: 50px 20px;
+
+  background: var(--bg);
+  color: var(--text);
+
+  display: flex;
+  justify-content: center;
+}
+
+.receipt-card {
+  width: 100%;
+  max-width: 700px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 16px;
+
+  padding: 35px;
+
+  box-shadow: var(--shadow);
+}
+
+.receipt-card h1,
+.receipt-card h2,
+.receipt-card h3 {
+  color: var(--text);
+}
+
+.receipt-card p {
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   ERROR PAGE
+   ========================================================= */
+
+.not-found {
+  background: var(--bg);
+  color: var(--text);
+
+  text-align: center;
+}
+
+.not-found h1,
+.not-found h2 {
+  color: var(--text);
+}
+
+.not-found p {
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.loading {
+  color: var(--text);
+}
+
+/* =========================================================
+   DARK MODE - FORCE IMPORTANT ELEMENTS
+   ========================================================= */
+
+body.dark-mode .home,
+body.dark-mode .menu,
+body.dark-mode .checkout,
+body.dark-mode .dish-page,
+body.dark-mode .signin,
+body.dark-mode .not-found,
+body.dark-mode .checkout-page,
+body.dark-mode .auth-page,
+body.dark-mode .receipt-page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.dark-mode .dish,
+body.dark-mode .dish-card,
+body.dark-mode .food-card,
+body.dark-mode .cart,
+body.dark-mode .checkout-summary,
+body.dark-mode .checkout-cart-card,
+body.dark-mode .checkout-form-card,
+body.dark-mode .auth-card,
+body.dark-mode .receipt-card,
+body.dark-mode .dish-modal-content,
+body.dark-mode .hero {
+  background: var(--surface);
+  color: var(--text);
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: var(--text);
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+  color: var(--text-soft);
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: var(--input-bg);
+  color: var(--text);
+
+  border-color: var(--border);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #888;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 18px;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+
+  .home,
+  .menu,
+  .checkout,
+  .dish-page,
+  .signin,
+  .not-found {
+    padding: 25px 15px;
+  }
+
+  .hero {
+    min-height: 420px;
+    padding: 35px 25px;
+  }
+
+  .dishes {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth-card,
+  .receipt-card {
+    padding: 25px 20px;
+  }
+}
+/* =========================================================
+   FINAL LAYOUT & SPACING FIXES
+   ========================================================= */
+
+/* =========================
+   HEADER SPACING
+   ========================= */
+
+.header {
+  padding: 18px 40px;
+}
+
+/* Main navigation */
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+/* Navigation links */
+.header nav a {
+  white-space: nowrap;
+  padding: 8px 5px;
+}
+
+/* If your navigation uses .nav */
+.header .nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+/* Right-side items */
+.header .header-actions,
+.header .actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* User name */
+.header .user-name {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+/* Sign in */
+.header .signin-link {
+  margin-left: 8px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+/* Cart */
+.header .cart-link {
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* =========================
+   MENU - 3 FOODS PER ROW
+   ========================= */
+
+.dishes {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  column-gap: 28px;
+  row-gap: 32px;
+
+  width: 100%;
+
+  margin-top: 30px;
+}
+
+/* Food cards */
+
+.dish,
+.dish-card,
+.food-card {
+  width: 100%;
+  min-width: 0;
+
+  padding: 20px;
+
+  border-radius: 14px;
+}
+
+/* Food card image */
+
+.dish img,
+.dish-card img,
+.food-card img {
+  width: 100%;
+  height: 220px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+}
+
+/* Food card content */
+
+.dish h2,
+.dish h3,
+.dish-card h2,
+.dish-card h3,
+.food-card h2,
+.food-card h3 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+.dish p,
+.dish-card p,
+.food-card p {
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   CART PAGE SPACING
+   ========================= */
+
+.cart {
+  width: 100%;
+
+  padding: 35px;
+
+  margin-top: 30px;
+}
+
+/* Cart heading */
+
+.cart h1 {
+  margin-bottom: 30px;
+}
+
+/* Cart items */
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding: 22px 10px;
+
+  margin-bottom: 15px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+/* Cart item information */
+
+.cart-item-info {
+  flex: 1;
+
+  padding-right: 25px;
+}
+
+.cart-item-info h2,
+.cart-item-info h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.cart-item-info p {
+  margin: 6px 0;
+}
+
+/* Cart quantity */
+
+.cart-item .quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 20px;
+}
+
+/* Cart price */
+
+.cart-item .price {
+  min-width: 100px;
+
+  text-align: right;
+
+  font-weight: bold;
+}
+
+/* Cart total */
+
+.cart-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 30px;
+
+  padding-top: 25px;
+
+  border-top: 2px solid var(--border);
+
+  font-size: 1.2rem;
+}
+
+/* Cart buttons */
+
+.cart button {
+  margin-top: 10px;
+}
+
+/* =========================
+   RESPONSIVE MENU
+   ========================= */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .dishes {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 24px;
+  }
+
+  .header {
+    padding: 16px 25px;
+  }
+
+  .header nav,
+  .header .nav {
+    gap: 22px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .header {
+    padding: 15px 18px;
+  }
+
+  .header nav,
+  .header .nav {
+    gap: 12px;
+  }
+
+  .header .header-actions,
+  .header .actions {
+    gap: 12px;
+  }
+
+  .dishes {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .cart {
+    padding: 20px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .cart-item .quantity-controls {
+    margin: 0;
+  }
+
+  .cart-item .price {
+    text-align: left;
+  }
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.site-footer {
+  width: 100%;
+  margin-top: 60px;
+  padding: 35px 20px;
+  background: #111827;
+  color: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer p:first-child {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.site-footer p:last-child {
+  color: #9ca3af;
+  font-size: 13px;
+}
+.site-footer {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 60px;
+  padding: 40px 20px;
+  background-color: #111827;
+  color: white;
+  text-align: center !important;
+}
+
+.site-footer p {
+  margin: 8px 0;
+  text-align: center !important;
+}
+
+/* =========================================================
+   ADDIS EATS MENU HERO
+   Only affects the Menu page
+   ========================================================= */
+
+.menu-hero {
+  width: 90%;
+  max-width: 1200px;
+  min-height: 280px;
+
+  margin: 0 auto 45px;
+
+  padding: 60px 30px;
+
+  border-radius: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    rgba(123, 30, 30, 0.96),
+    rgba(93, 21, 21, 0.92)
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Decorative circles */
+
+.menu-hero::before {
+  content: "";
+  position: absolute;
+
+  width: 250px;
+  height: 250px;
+
+  border-radius: 50%;
+
+  background: rgba(201, 154, 61, 0.18);
+
+  top: -100px;
+  left: -80px;
+}
+
+.menu-hero::after {
+  content: "";
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  background: rgba(230, 196, 106, 0.12);
+
+  bottom: -150px;
+  right: -100px;
+}
+
+/* Hero content */
+
+.menu-hero-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  max-width: 700px;
+}
+
+/* Food icon */
+
+.menu-hero-icon {
+  font-size: 55px;
+  margin-bottom: 12px;
+
+  animation: menuHeroFloat 3s ease-in-out infinite;
+}
+
+/* Main title */
+
+.menu-hero h1 {
+  margin: 0;
+
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 800;
+
+  letter-spacing: -2px;
+
+  color: #ffffff;
+
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Description */
+
+.menu-hero p {
+  margin: 18px 0 15px;
+
+  font-size: clamp(17px, 2.5vw, 22px);
+
+  line-height: 1.6;
+
+  color: #fff4dc;
+
+  max-width: 600px;
+}
+
+/* Gold divider */
+
+.menu-hero-line {
+  width: 80px;
+  height: 4px;
+
+  margin: 5px 0 15px;
+
+  border-radius: 10px;
+
+  background: var(--gold-light);
+}
+
+/* Small tagline */
+
+.menu-hero-tagline {
+  font-size: 14px;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: #f0cf75;
+
+  font-weight: 600;
+}
+
+/* Floating food icon animation */
+
+@keyframes menuHeroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Dark mode */
+
+body.dark-mode .menu-hero {
+  background: linear-gradient(135deg, #171717, #3a1515);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .menu-hero {
+    min-height: 330px;
+    padding: 45px 20px;
+    border-radius: 18px;
+  }
+
+  .menu-hero-icon {
+    font-size: 45px;
+  }
+
+  .menu-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .menu-hero p {
+    font-size: 16px;
+  }
+
+  .menu-hero-tagline {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+}
+
+
+/* Nutrition section */
+.dish-nutrition {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.nutrition-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  background: #fff5f5;
+  border: 1px solid #f1cccc;
+  border-radius: 10px;
+}
+
+.nutrition-item span {
+  color: #777;
+  font-size: 13px;
+}
+
+.nutrition-item strong {
+  color: #c62828;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Nutrition heading */
+.dish-modal-content h3 {
+  color: #c62828;
+  margin-top: 20px;
+  border-bottom: 2px solid #c62828;
+  padding-bottom: 8px;
+}
+
+/* Estimated values note */
+.dish-modal-content small {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Modal close button */
+.dish-modal-close {
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dish-modal-close:hover {
+  background: #991b1b;
+}
+
+/* Main close button */
+.dish-modal-content .checkout-button {
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dish-modal-content .checkout-button:hover {
+  background: #991b1b;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .dish-nutrition {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .nutrition-item {
+    padding: 10px;
+  }
+}
+
