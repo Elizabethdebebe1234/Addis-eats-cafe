@@ -36,7 +36,7 @@ function Dish({ id, name, price, spicy, image, onAdd, onOpenModal }) {
       </button>
 
       <button type="button" onClick={onOpenModal}>
-        Quick View
+        Calories
       </button>
     </article>
   );
