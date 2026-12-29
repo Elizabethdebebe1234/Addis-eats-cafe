@@ -1492,3 +1492,466 @@ body.dark-mode .menu-hero {
   }
 }
 
+
+
+/* =========================================================
+   ADDIS EATS - RESPONSIVE + QUICK VIEW DRAWER OVERRIDES
+   Additions for desktop, laptop, tablet and mobile.
+   ========================================================= */
+
+/* Prevent horizontal overflow on all screen sizes */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  max-width: 100%;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Responsive page spacing */
+.home,
+.menu,
+.checkout,
+.dish-page,
+.signin,
+.not-found {
+  width: min(100% - 40px, 1200px);
+  padding: clamp(20px, 4vw, 42px) 0;
+}
+
+.checkout-page,
+.auth-page,
+.receipt-page {
+  padding: clamp(20px, 4vw, 50px);
+}
+
+/* Header adapts to narrower screens */
+.header {
+  width: 100%;
+  min-height: 68px;
+  padding: 14px clamp(14px, 3vw, 40px);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header nav,
+.header .nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(10px, 2vw, 28px);
+}
+
+.header .header-actions,
+.header .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.5vw, 20px);
+}
+
+/* Fluid food grid: 3 desktop, 2 tablet, 1 small mobile */
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  width: 100%;
+}
+
+.dish,
+.dish-card,
+.food-card {
+  min-width: 0;
+  width: 100%;
+}
+
+.dish img,
+.dish-card img,
+.food-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+.dish button,
+.dish-card button,
+.food-card button {
+  min-height: 42px;
+}
+
+/* Keep long content from forcing the page wider */
+.dish h2,
+.dish h3,
+.dish p,
+.dish-card h2,
+.dish-card h3,
+.dish-card p,
+.food-card h2,
+.food-card h3,
+.food-card p {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   QUICK VIEW / CALORIES SLIDE-OUT DRAWER
+   JSX structure:
+   .dish-modal-backdrop
+     .dish-modal
+       .dish-modal-close
+       .dish-modal-image
+       .dish-modal-content
+   ========================================================= */
+
+/* Blurred, darkened page behind the drawer */
+.dish-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+  background: rgba(15, 12, 12, 0.48);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  overflow: hidden;
+  animation: dishBackdropFade 220ms ease both;
+}
+
+/* Drawer itself */
+.dish-modal-backdrop .dish-modal {
+  position: relative;
+  inset: auto;
+  width: min(100%, 520px);
+  max-width: 520px;
+  height: 100%;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 18px 0 0 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: -18px 0 55px rgba(0, 0, 0, 0.24);
+  animation: dishDrawerSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Drawer image */
+.dish-modal-backdrop .dish-modal-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: clamp(180px, 30vh, 280px);
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Scrollable drawer content */
+.dish-modal-backdrop .dish-modal-content {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 4vw, 32px);
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.dish-modal-backdrop .dish-modal-content h2 {
+  margin: 0 48px 8px 0;
+  color: var(--text);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.dish-modal-backdrop .dish-modal-content h3 {
+  margin-top: 24px;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.dish-modal-backdrop .dish-modal-content p {
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.dish-modal-backdrop .dish-modal-price {
+  margin: 8px 0;
+  color: var(--primary);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.dish-modal-backdrop .dish-modal-spicy {
+  color: #c62828;
+  font-weight: 700;
+}
+
+/* Close button remains visible while content scrolls */
+.dish-modal-backdrop .dish-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
+}
+
+.dish-modal-backdrop .dish-modal-close:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+/* Nutrition cards */
+.dish-modal-backdrop .dish-nutrition {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.dish-modal-backdrop .nutrition-item {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.dish-modal-backdrop .nutrition-item span {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.dish-modal-backdrop .nutrition-item strong {
+  color: var(--primary);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  overflow-wrap: anywhere;
+}
+
+.dish-modal-backdrop .dish-modal-content small {
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/* Drawer close animation class can be used if you later add animated exit state */
+@keyframes dishBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dishDrawerSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Dark mode drawer */
+body.dark-mode .dish-modal-backdrop {
+  background: rgba(0, 0, 0, 0.68);
+}
+
+body.dark-mode .dish-modal-backdrop .dish-modal,
+body.dark-mode .dish-modal-backdrop .dish-modal-content {
+  background: var(--surface);
+  color: var(--text);
+}
+
+body.dark-mode .dish-modal-backdrop .nutrition-item {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .dishes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header {
+    justify-content: center;
+  }
+
+  .menu-hero {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .home,
+  .menu,
+  .checkout,
+  .dish-page,
+  .signin,
+  .not-found {
+    width: min(100% - 28px, 1200px);
+    padding: 22px 0;
+  }
+
+  .header {
+    justify-content: center;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .header nav,
+  .header .nav {
+    width: 100%;
+    gap: 8px 14px;
+    justify-content: center;
+  }
+
+  .header .header-actions,
+  .header .actions {
+    justify-content: center;
+  }
+
+  .dishes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .dish,
+  .dish-card,
+  .food-card {
+    padding: 15px;
+  }
+
+  .hero {
+    min-height: 340px;
+    padding: 28px 18px;
+  }
+
+  .menu-hero {
+    min-height: 290px;
+    padding: 35px 18px;
+  }
+
+  .checkout-cart-card,
+  .checkout-form-card,
+  .cart {
+    padding: 18px;
+  }
+
+  .auth-card,
+  .receipt-card {
+    padding: 22px 18px;
+  }
+
+  .checkout-cart-item,
+  .cart-item {
+    align-items: stretch;
+  }
+
+  /* Full-screen drawer on phones */
+  .dish-modal-backdrop .dish-modal {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: 100dvh;
+    border-left: 0;
+    border-radius: 0;
+  }
+
+  .dish-modal-backdrop .dish-modal-image {
+    height: clamp(170px, 28vh, 240px);
+  }
+
+  .dish-modal-backdrop .dish-modal-content {
+    padding: 22px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .dish-modal-backdrop .dish-modal-close {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+  }
+
+  .dish-modal-backdrop .dish-nutrition {
+    gap: 9px;
+  }
+
+  .dish-modal-backdrop .nutrition-item {
+    padding: 11px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .dish-modal-backdrop .dish-nutrition {
+    grid-template-columns: 1fr;
+  }
+
+  .header nav,
+  .header .nav {
+    gap: 8px;
+  }
+
+  .dish-modal-backdrop .dish-modal-content {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
