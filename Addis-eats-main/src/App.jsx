@@ -1,6 +1,6 @@
+
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "./ThemeContext";
-
 import { lazy, Suspense } from "react";
 
 import Layout from "./components/Layout";
@@ -13,6 +13,9 @@ import SignIn from "./pages/SignIn";
 import CreateAccount from "./pages/CreateAccount";
 import NotFound from "./pages/NotFound";
 import RequireAuth from "./RequireAuth";
+
+import AdminLogin from "./admin/AdminLogin";
+import AdminDashboard from "./admin/AdminDashboard";
 
 const OrderForm = lazy(() => import("./pages/OrderForm"));
 const Receipt = lazy(() => import("./pages/Receipt"));
@@ -34,6 +37,11 @@ function App() {
       <BrowserRouter>
         <Suspense fallback={<LoadingSkeleton />}>
           <Routes>
+            {/* ADMIN ROUTES */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+
+            {/* CUSTOMER ROUTES */}
             <Route path="/" element={<Layout />}>
               <Route index element={<Home />} />
 
@@ -56,7 +64,6 @@ function App() {
               />
 
               <Route path="signin" element={<SignIn />} />
-
               <Route path="create-account" element={<CreateAccount />} />
 
               <Route
@@ -69,7 +76,6 @@ function App() {
               />
 
               <Route path="receipt" element={<Receipt />} />
-
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

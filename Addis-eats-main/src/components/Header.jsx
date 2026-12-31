@@ -1,3 +1,4 @@
+
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import { useCartStore } from "../store/cartStore";
@@ -7,7 +8,6 @@ import { useTheme } from "../ThemeContext";
 function Header() {
   const { darkMode, toggleDarkMode } = useTheme();
   const items = useCartStore((state) => state.items);
-
   const { user, logout } = useAuth();
 
   return (
@@ -20,6 +20,26 @@ function Header() {
         <Link to="/">Home</Link>
         <Link to="/menu">Menu</Link>
         <Link to="/checkout">Checkout</Link>
+
+        {/* ADMIN ACCESS */}
+        <Link
+          to="/admin/login"
+          className="admin-access-link"
+          title="Admin Dashboard"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            padding: "8px 13px",
+            border: "1px solid #c69b5b",
+            borderRadius: "8px",
+            color: "#c69b5b",
+            fontWeight: "600",
+            textDecoration: "none",
+          }}
+        >
+          🛡️ Admin
+        </Link>
       </nav>
 
       <div className="header-actions">

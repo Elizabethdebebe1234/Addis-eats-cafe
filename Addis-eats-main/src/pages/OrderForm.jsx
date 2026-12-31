@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+
+import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCartStore } from "../store/cartStore";
 import { validate } from "../pages/validate";
+import { ORDERS_KEY } from "../admin/adminData";
 
 function OrderForm() {
   const { items, increaseItem, decreaseItem, removeItem, clear } =
@@ -27,11 +29,6 @@ function OrderForm() {
   const notesRef = useRef(null);
 
   const errors = useMemo(() => validate(form), [form]);
-
-  const total = items.reduce(
-    (sum, item) => sum + Number(item.price || 0) * (item.quantity || 1),
-    0,
-  );
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -75,6 +72,12 @@ function OrderForm() {
     }
   }
 
+  const total = items.reduce(
+    (sum, item) =>
+      sum + Number(item.price || 0) * (item.quantity || 1),
+    0
+  );
+
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -104,14 +107,52 @@ function OrderForm() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1200));
 
+      // Read existing orders from localStorage.
+      const existingOrders = JSON.parse(
+        localStorage.getItem(ORDERS_KEY) || "[]"
+      );
+
+      // Create the new customer order.
+      const newOrder = {
+        id: Date.now(),
+        customer: form.name,
+        phone: form.phone,
+        dish: items
+          .map(
+            (item) => `${item.name} × ${item.quantity || 1}`
+          )
+          .join(", "),
+        quantity: items.reduce(
+          (sum, item) => sum + (item.quantity || 1),
+          0
+        ),
+        total,
+        address: `${form.area}, Addis Ababa`,
+        notes: form.notes,
+        date: new Date().toLocaleString(),
+        status: "Pending",
+        items: [...items],
+      };
+
+      // Save the updated orders list.
+      const updatedOrders = [...existingOrders, newOrder];
+
+      localStorage.setItem(
+        ORDERS_KEY,
+        JSON.stringify(updatedOrders)
+      );
+
+      // Clear the cart only after saving successfully.
       clear();
 
       setSuccess(
-        `Order placed successfully! Your total was ETB ${total.toLocaleString()}.`,
+        `Order placed successfully! Your total was ETB ${total.toLocaleString()}.`
       );
-    } catch {
+    } catch (error) {
+      console.error("Order submission failed:", error);
+
       setSubmitError(
-        "The server could not process your order. Please try again.",
+        "Could not save your order. Please try again."
       );
     } finally {
       setSubmitting(false);
@@ -146,7 +187,9 @@ function OrderForm() {
         <div className="checkout-heading">
           <span>🍽️ Addis Eats</span>
           <h1>Complete Your Order</h1>
-          <p>Review your order and enter your delivery information.</p>
+          <p>
+            Review your order and enter your delivery information.
+          </p>
         </div>
 
         <div className="checkout-layout">
@@ -176,7 +219,9 @@ function OrderForm() {
               <div className="empty-cart">
                 <div>🛒</div>
                 <h3>Your cart is empty</h3>
-                <p>Add some delicious dishes before checkout.</p>
+                <p>
+                  Add some delicious dishes before checkout.
+                </p>
 
                 <button
                   type="button"
@@ -191,22 +236,34 @@ function OrderForm() {
                 <div className="checkout-cart-list">
                   {items.map((item) => {
                     const quantity = item.quantity || 1;
-                    const itemTotal = Number(item.price || 0) * quantity;
+                    const itemTotal =
+                      Number(item.price || 0) * quantity;
 
                     return (
-                      <article className="checkout-cart-item" key={item.id}>
-                        <img src={item.image} alt={item.name} />
+                      <article
+                        className="checkout-cart-item"
+                        key={item.id}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                        />
 
                         <div className="checkout-item-info">
                           <h3>{item.name}</h3>
 
-                          <p>ETB {Number(item.price).toLocaleString()} each</p>
+                          <p>
+                            ETB{" "}
+                            {Number(item.price).toLocaleString()} each
+                          </p>
 
                           <div className="quantity-row">
                             <div className="quantity-controls">
                               <button
                                 type="button"
-                                onClick={() => decreaseItem(item.id)}
+                                onClick={() =>
+                                  decreaseItem(item.id)
+                                }
                                 aria-label={`Decrease ${item.name} quantity`}
                               >
                                 −
@@ -216,7 +273,9 @@ function OrderForm() {
 
                               <button
                                 type="button"
-                                onClick={() => increaseItem(item.id)}
+                                onClick={() =>
+                                  increaseItem(item.id)
+                                }
                                 aria-label={`Increase ${item.name} quantity`}
                               >
                                 +
@@ -226,14 +285,18 @@ function OrderForm() {
                             <button
                               type="button"
                               className="remove-item-button"
-                              onClick={() => removeItem(item.id)}
+                              onClick={() =>
+                                removeItem(item.id)
+                              }
                             >
                               Remove
                             </button>
                           </div>
                         </div>
 
-                        <strong>ETB {itemTotal.toLocaleString()}</strong>
+                        <strong>
+                          ETB {itemTotal.toLocaleString()}
+                        </strong>
                       </article>
                     );
                   })}
@@ -241,7 +304,9 @@ function OrderForm() {
 
                 <div className="checkout-total">
                   <span>Total</span>
-                  <strong>ETB {total.toLocaleString()}</strong>
+                  <strong>
+                    ETB {total.toLocaleString()}
+                  </strong>
                 </div>
               </>
             )}
@@ -252,7 +317,9 @@ function OrderForm() {
             <div className="section-header">
               <div>
                 <h2>Delivery Information</h2>
-                <p>Where should we deliver your order?</p>
+                <p>
+                  Where should we deliver your order?
+                </p>
               </div>
             </div>
 
@@ -269,21 +336,31 @@ function OrderForm() {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Enter your full name"
-                  aria-invalid={Boolean(touched.name && errors.name)}
+                  aria-invalid={Boolean(
+                    touched.name && errors.name
+                  )}
                   aria-describedby={
-                    touched.name && errors.name ? "name-error" : undefined
+                    touched.name && errors.name
+                      ? "name-error"
+                      : undefined
                   }
                 />
 
                 {touched.name && errors.name && (
-                  <p id="name-error" role="alert" className="field-error">
+                  <p
+                    id="name-error"
+                    role="alert"
+                    className="field-error"
+                  >
                     {errors.name}
                   </p>
                 )}
               </div>
 
               <div className="form-field">
-                <label htmlFor="phone">TeleBirr Phone Number</label>
+                <label htmlFor="phone">
+                  TeleBirr Phone Number
+                </label>
 
                 <input
                   ref={phoneRef}
@@ -294,14 +371,22 @@ function OrderForm() {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="0912345678"
-                  aria-invalid={Boolean(touched.phone && errors.phone)}
+                  aria-invalid={Boolean(
+                    touched.phone && errors.phone
+                  )}
                   aria-describedby={
-                    touched.phone && errors.phone ? "phone-error" : undefined
+                    touched.phone && errors.phone
+                      ? "phone-error"
+                      : undefined
                   }
                 />
 
                 {touched.phone && errors.phone && (
-                  <p id="phone-error" role="alert" className="field-error">
+                  <p
+                    id="phone-error"
+                    role="alert"
+                    className="field-error"
+                  >
                     {errors.phone}
                   </p>
                 )}
@@ -317,12 +402,18 @@ function OrderForm() {
                   value={form.area}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  aria-invalid={Boolean(touched.area && errors.area)}
+                  aria-invalid={Boolean(
+                    touched.area && errors.area
+                  )}
                   aria-describedby={
-                    touched.area && errors.area ? "area-error" : undefined
+                    touched.area && errors.area
+                      ? "area-error"
+                      : undefined
                   }
                 >
-                  <option value="">Select delivery area</option>
+                  <option value="">
+                    Select delivery area
+                  </option>
                   <option value="Bole">Bole</option>
                   <option value="Kazanchis">Kazanchis</option>
                   <option value="Piassa">Piassa</option>
@@ -332,7 +423,11 @@ function OrderForm() {
                 </select>
 
                 {touched.area && errors.area && (
-                  <p id="area-error" role="alert" className="field-error">
+                  <p
+                    id="area-error"
+                    role="alert"
+                    className="field-error"
+                  >
                     {errors.area}
                   </p>
                 )}
@@ -352,14 +447,22 @@ function OrderForm() {
                   onBlur={handleBlur}
                   placeholder="Any special delivery instructions?"
                   rows="4"
-                  aria-invalid={Boolean(touched.notes && errors.notes)}
+                  aria-invalid={Boolean(
+                    touched.notes && errors.notes
+                  )}
                   aria-describedby={
-                    touched.notes && errors.notes ? "notes-error" : undefined
+                    touched.notes && errors.notes
+                      ? "notes-error"
+                      : undefined
                   }
                 />
 
                 {touched.notes && errors.notes && (
-                  <p id="notes-error" role="alert" className="field-error">
+                  <p
+                    id="notes-error"
+                    role="alert"
+                    className="field-error"
+                  >
                     {errors.notes}
                   </p>
                 )}
